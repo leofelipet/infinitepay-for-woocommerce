@@ -4,7 +4,7 @@ Tags: woocommerce, payment gateway, infinitepay, pix, credit card, checkout
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -65,10 +65,17 @@ Sim. O plugin registra integração com WooCommerce Blocks.
 
 == Changelog ==
 
+= 1.0.1 =
+* Atualizações automáticas via releases do GitHub.
+* Corrige montagem do endereço (número/bairro do Extra Checkout Fields for Brazil).
+
 = 1.0.0 =
 * Versão inicial: gateway redirect, webhook, Blocks e HPOS.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Inclui atualização automática pelo GitHub e correção do endereço no checkout InfinitePay.
 
 = 1.0.0 =
 Versão inicial do plugin.

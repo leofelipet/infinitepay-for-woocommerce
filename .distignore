@@ -7,11 +7,11 @@
 .cursor
 .idea
 .vscode
+.playwright-mcp
 node_modules
-vendor
+/vendor
 *.log
 .DS_Store
 AGENTS.md
 README.md
-readme.txt
 build

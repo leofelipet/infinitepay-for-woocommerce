@@ -3,7 +3,7 @@
  * Plugin Name:       InfinitePay para WooCommerce
  * Plugin URI:        https://www.infinitepay.io/checkout-documentacao
  * Description:       Aceite PIX e cartão no WooCommerce com o Checkout Integrado InfinitePay. Redirect seguro, webhook e compatível com checkout em blocos e HPOS.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -13,6 +13,7 @@
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       infinitepay
  * Domain Path:       /languages
+ * Update URI:        https://github.com/leofelipet/infinitepay-for-woocommerce
  * WC requires at least: 7.0
  * WC tested up to:    9.0
  *
@@ -26,10 +27,22 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'INFINITEPAY_VERSION', '1.0.0' );
+define( 'INFINITEPAY_VERSION', '1.0.1' );
 define( 'INFINITEPAY_PLUGIN_FILE', __FILE__ );
 define( 'INFINITEPAY_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'INFINITEPAY_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
+
+require_once INFINITEPAY_PLUGIN_DIR . 'lib/plugin-update-checker/plugin-update-checker.php';
+
+/**
+ * Check GitHub releases for plugin updates (asset infinitepay-x.y.z.zip).
+ */
+$infinitepay_update_checker = \YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker(
+	'https://github.com/leofelipet/infinitepay-for-woocommerce/',
+	INFINITEPAY_PLUGIN_FILE,
+	'infinitepay'
+);
+$infinitepay_update_checker->getVcsApi()->enableReleaseAssets( '/^infinitepay-\d+(?:\.\d+)+\.zip$/i' );
 
 /**
  * Declare HPOS compatibility.

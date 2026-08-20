@@ -109,5 +109,6 @@ jobs:
             - **Commit:** ${{ github.sha }}
 
             Instale via WordPress: *Plugins → Adicionar novo → Enviar plugin*.
+            Lojas com o plugin ≥ 1.0.1 recebem o aviso de atualização automaticamente.
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -162,6 +162,7 @@ Antes de `payment_complete()`, verificar `_infinitepay_payment_confirmed === 'ye
 - Text domain: `infinitepay`
 - Sem secrets no repositório; handle apenas nas opções do gateway
 - GPL-2.0-or-later
+- **Releases / updates:** bump `Version` + `INFINITEPAY_VERSION` + `Stable tag` antes de publicar; o ZIP em `lib/plugin-update-checker` alimenta o botão Atualizar no WP via GitHub Releases (`enableReleaseAssets` no asset `infinitepay-x.y.z.zip`)
 
 ## Referências WooCommerce
 

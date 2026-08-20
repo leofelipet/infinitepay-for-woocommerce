@@ -2,8 +2,9 @@
 .idea/
 .vscode/
 .cursor/
+.playwright-mcp/
 node_modules/
-vendor/
+/vendor/
 *.log
 build/
 infinitepay-*.zip

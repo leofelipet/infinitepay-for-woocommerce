@@ -33,6 +33,18 @@ Você também precisa de uma conta InfinitePay e da sua **InfiniteTag** (handle)
 4. Após a instalação, clique em **Ativar plugin**.
 5. Confirme que o **WooCommerce** está instalado e ativo antes de configurar o pagamento.
 
+## Atualizações
+
+A partir da **1.0.1**, o plugin consulta as [releases do GitHub](https://github.com/leofelipet/infinitepay-for-woocommerce/releases) e exibe o botão **Atualizar** no painel do WordPress quando houver versão nova.
+
+Para publicar uma atualização:
+
+1. Suba o número em `Version` / `INFINITEPAY_VERSION` (`infinitepay.php`) e em `Stable tag` (`readme.txt`).
+2. Descreva a mudança no Changelog do `readme.txt`.
+3. Faça push na `main` — a Action cria a release `vX.Y.Z` com o ZIP.
+
+Lojas que ainda estão na 1.0.0 (sem o checker) precisam **instalar o ZIP 1.0.1 uma vez**; depois disso as próximas versões atualizam pelo painel.
+
 ## Configuração
 
 Acesse **WooCommerce → Ajustes → Pagamentos → InfinitePay**.
