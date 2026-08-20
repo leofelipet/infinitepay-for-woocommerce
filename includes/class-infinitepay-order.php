@@ -226,19 +226,30 @@ class InfinitePay_Order {
 	/**
 	 * Build address object from shipping or billing.
 	 *
+	 * Prefers Extra Checkout Fields for Brazil metas (`_billing_number`,
+	 * `_billing_neighborhood`, etc.). Never sends city as number.
+	 *
 	 * @param WC_Order $order Order.
 	 * @return array
 	 */
 	public static function build_address( WC_Order $order ) {
 		$use_shipping = $order->has_shipping_address();
+		$prefix       = $use_shipping ? 'shipping' : 'billing';
 
 		$cep          = $use_shipping ? $order->get_shipping_postcode() : $order->get_billing_postcode();
 		$street       = $use_shipping ? $order->get_shipping_address_1() : $order->get_billing_address_1();
-		$neighborhood = '';
-		$number       = $use_shipping ? $order->get_shipping_address_2() : $order->get_billing_address_2();
+		$address_2    = $use_shipping ? $order->get_shipping_address_2() : $order->get_billing_address_2();
+		$number       = self::order_address_meta( $order, $prefix, 'number' );
+		$neighborhood = self::order_address_meta( $order, $prefix, 'neighborhood' );
 		$complement   = '';
 
-		$city = $use_shipping ? $order->get_shipping_city() : $order->get_billing_city();
+		// Brazilian plugins store number/neighborhood as meta; address_2 is complement.
+		// Vanilla WC often puts the number (or complement) in address_2.
+		if ( '' !== $number ) {
+			$complement = trim( (string) $address_2 );
+		} elseif ( '' !== trim( (string) $address_2 ) ) {
+			$number = trim( (string) $address_2 );
+		}
 
 		if ( ! $cep && ! $street ) {
 			return array();
@@ -257,14 +268,33 @@ class InfinitePay_Order {
 		}
 		if ( $number ) {
 			$address['number'] = $number;
-		} elseif ( $city ) {
-			$address['number'] = $city;
 		}
 		if ( $complement ) {
 			$address['complement'] = $complement;
 		}
 
 		return $address;
+	}
+
+	/**
+	 * Read Brazilian checkout address meta, falling back to billing when shipping is empty.
+	 *
+	 * @param WC_Order $order  Order.
+	 * @param string   $prefix billing|shipping.
+	 * @param string   $field  number|neighborhood.
+	 * @return string
+	 */
+	private static function order_address_meta( WC_Order $order, $prefix, $field ) {
+		$value = trim( (string) $order->get_meta( '_' . $prefix . '_' . $field ) );
+		if ( '' !== $value ) {
+			return $value;
+		}
+
+		if ( 'shipping' === $prefix ) {
+			return trim( (string) $order->get_meta( '_billing_' . $field ) );
+		}
+
+		return '';
 	}
 
 	/**
